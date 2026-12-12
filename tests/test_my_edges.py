@@ -64,3 +64,11 @@ def test_release_invalid_override_has_no_side_effects(tmp_path, policy, ov):
     with pytest.raises(ValueError):
         _run(tmp_path, policy, "INCONCLUSIVE", override=ov)
     assert not (tmp_path / "audit.jsonl").exists()
+
+
+def test_psi_identical_is_zero_and_missing_category_is_finite():
+    from lab.drift import psi
+
+    e = {"a": 0.5, "b": 0.5}
+    assert psi(e, e) == 0
+    assert psi(e, {"a": 1.0}) > 0.2  # category thiếu coi như 0 rồi áp eps, không chia cho 0
